@@ -285,7 +285,64 @@
       text-decoration: none;
     }
 
-    @media (max-width: 800px) {
+    /* ====== МОБИЛЬНАЯ АДАПТАЦИЯ ====== */
+    @media (max-width: 768px) {
+
+      /* 1. Исправляем шапку и меню */
+      .header {
+        width: 100%; /* Убираем обрезку белого фона */
+      }
+
+      .nav {
+        flex-direction: column; /* Логотип сверху, меню снизу */
+        gap: 15px;
+        padding: 10px 0;
+      }
+
+      .nav-links {
+        flex-wrap: wrap;       /* Разрешаем ссылкам переноситься */
+        justify-content: center; /* Центрируем ссылки */
+        gap: 12px 20px;        /* Отступы между ссылками */
+      }
+
+      .nav-links a {
+        font-size: 0.9rem;     /* Чуть уменьшаем шрифт меню */
+      }
+
+      /* 2. Исправляем блок со статистикой */
+      .hero-stats {
+        display: grid;
+        grid-template-columns: repeat(2, 1fr); /* Делаем сетку 2 колонки */
+        gap: 20px 10px;        /* Отступы между блоками */
+        margin-top: 2rem;
+      }
+
+      .stat {
+        text-align: left;
+      }
+
+      .stat span {
+        font-size: 2rem;       /* Уменьшаем размер цифр */
+        display: block;
+        margin-bottom: 4px;
+      }
+
+      .stat {
+        font-size: 0.85rem;    /* Уменьшаем размер подписей */
+        line-height: 1.2;
+      }
+
+      /* 3. Уменьшаем главный заголовок, чтобы он лучше влезал */
+      .hero-text h1 {
+        font-size: 2.2rem;
+      }
+
+      .hero-text p {
+        font-size: 1rem;
+      }
+    }
+
+  /*  @media (max-width: 800px) {
       .hero-text h1 {
         font-size: 2.2rem;
       }
@@ -308,7 +365,7 @@
         padding: 0.6rem 1.2rem;
         font-size: 1rem;
       }
-    }
+    }*/
 
     /* лайтбокс эффект для картинки (простое модальное окно) */
     .modal {
