@@ -54,6 +54,20 @@
       flex-wrap: wrap;
       gap: 1rem;
     }
+    .site-logo {
+      display: inline-flex;     /* Ставит картинку и текст в один ряд */
+      align-items: center;      /* Выравнивает их строго по центральной линии */
+      gap: 12px;                /* Отступ между знаком и текстом */
+      text-decoration: none;    /* Убирает зеленую черту под словом «Притяжение» */
+      color: #2c6e3f;           /* Цвет текста как у пунктов меню */
+    }
+
+    .logo-img {
+      width: 44px;
+      height: 44px;
+      object-fit: contain;
+      display: block;
+    }
     .logo {
       font-size: 1.7rem;
       font-weight: 600;
@@ -271,7 +285,64 @@
       text-decoration: none;
     }
 
-    @media (max-width: 800px) {
+    /* ====== МОБИЛЬНАЯ АДАПТАЦИЯ ====== */
+    @media (max-width: 768px) {
+
+      /* 1. Исправляем шапку и меню */
+      .header {
+        width: 100%; /* Убираем обрезку белого фона */
+      }
+
+      .nav {
+        flex-direction: column; /* Логотип сверху, меню снизу */
+        gap: 15px;
+        padding: 10px 0;
+      }
+
+      .nav-links {
+        flex-wrap: wrap;       /* Разрешаем ссылкам переноситься */
+        justify-content: center; /* Центрируем ссылки */
+        gap: 12px 20px;        /* Отступы между ссылками */
+      }
+
+      .nav-links a {
+        font-size: 0.9rem;     /* Чуть уменьшаем шрифт меню */
+      }
+
+      /* 2. Исправляем блок со статистикой */
+      .hero-stats {
+        display: grid;
+        grid-template-columns: repeat(2, 1fr); /* Делаем сетку 2 колонки */
+        gap: 20px 10px;        /* Отступы между блоками */
+        margin-top: 2rem;
+      }
+
+      .stat {
+        text-align: left;
+      }
+
+      .stat span {
+        font-size: 2rem;       /* Уменьшаем размер цифр */
+        display: block;
+        margin-bottom: 4px;
+      }
+
+      .stat {
+        font-size: 0.85rem;    /* Уменьшаем размер подписей */
+        line-height: 1.2;
+      }
+
+      /* 3. Уменьшаем главный заголовок, чтобы он лучше влезал */
+      .hero-text h1 {
+        font-size: 2.2rem;
+      }
+
+      .hero-text p {
+        font-size: 1rem;
+      }
+    }
+
+  /*  @media (max-width: 800px) {
       .hero-text h1 {
         font-size: 2.2rem;
       }
@@ -294,7 +365,7 @@
         padding: 0.6rem 1.2rem;
         font-size: 1rem;
       }
-    }
+    }*/
 
     /* лайтбокс эффект для картинки (простое модальное окно) */
     .modal {
@@ -447,7 +518,7 @@
 
     #map {
       height: 90vh;
-      width: 100%;
+      width: 95%;
     }
     .lot-popup {
       font-size: 14px;
@@ -546,6 +617,60 @@
       margin-top: 2px;
       font-weight: 400;
     }
+    .scarcity-badge {
+      display: flex;
+      align-items: center;
+      justify-content: center; /* Центрируем текст внутри бейджа */
+      gap: 8px;
+      margin: 16px auto 0;     /* Отделяем от цены и центрируем */
+      padding: 8px 16px;
+      width: fit-content;      /* Бейдж по ширине текста */
+
+      /* Цвета для светлой карточки */
+      background: #f4f8f3;     /* Очень светлый зеленоватый фон */
+      border: 1px solid #d6e6d4; /* Светло-зеленая рамка */
+      border-radius: 60px;
+
+      color: #2b5e2f;          /* Тёмно-зеленый текст (как у цены) */
+      font-family: 'Manrope', sans-serif;
+      font-size: 0.85rem;
+      font-weight: 600;
+      letter-spacing: 0.01em;
+      white-space: nowrap;     /* Запрещаем перенос текста */
+    }
+
+    /* Пульсирующая точка */
+    .scarcity-dot {
+      width: 8px;
+      height: 8px;
+      background: #4c9a5e;     /* Зеленая точка */
+      border-radius: 50%;
+      position: relative;
+      flex-shrink: 0;
+    }
+
+    .scarcity-dot::after {
+      content: '';
+      position: absolute;
+      inset: -4px;
+      border-radius: 50%;
+      border: 1.5px solid #4c9a5e;
+      animation: pulse 2s infinite ease-out;
+      opacity: 0;
+    }
+
+    @keyframes pulse {
+      0% { transform: scale(0.8); opacity: 0.8; }
+      100% { transform: scale(2); opacity: 0; }
+    }
+    @media (max-width: 400px) {
+      .scarcity-badge {
+        white-space: normal; /* Разрешаем перенос на маленьких экранах */
+        text-align: center;
+        font-size: 0.75rem;
+        padding: 6px 12px;
+      }
+    }
   </style>
 </head>
 <body>
@@ -567,44 +692,53 @@
 <header class="header">
   <div class="container">
     <nav class="nav">
-      <div class="logo">🌳 Притяжение</div>
-      <ul class="nav-links">
-        <li><a href="#main">Главная</a></li>
-        <li><a href="#map">План поселка</a></li>
-        <li><a href="#about">О поселке</a></li>
-        <li><a href="#connect">Сообщества</a></li>
-      </ul>
-    </nav>
-  </div>
-</header>
+        <a href="#main" class="site-logo">
+          <img src="logo.svg" alt="Притяжение" class="logo-img">
+          <span class="logo">Притяжение</span>
+        </a>
+        <ul class="nav-links">
+          <li><a href="#main">Главная</a></li>
+          <li><a href="#map">План поселка</a></li>
+          <li><a href="#about">О поселке</a></li>
+          <li><a href="#connect">Сообщества</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
 
-<main>
-  <!-- Hero секция -->
+  <main>
+    <!-- Hero секция -->
   <section id="main" class="hero">
     <div class="container hero-grid">
       <div class="hero-text">
-        <div class="hero-badge">🏡 Новый уровень загородной жизни</div>
+        <div class="hero-badge">Новый уровень загородной жизни</div>
         <h1>Загородный поселок<br>«Притяжение»</h1>
+        <h2>Поселок, в котором думают о каждом в семье</h2>
         <p>Берег реки Кама, свежий воздух, развитая инфраструктура. Откройте для себя идеальный баланс загородной жизни и городского комфорта.</p>
         <a href="#map" class="btn">Смотреть план поселка →</a>
         <div class="hero-stats">
           <div class="stat"><span>76 га</span> территории</div>
-          <div class="stat"><span>392</span> участка</div>
-          <div class="stat"><span>более 10 га</span> общих зон отдыха и рекреации</div>
-          <div class="stat"><span>15 мин</span> до города</div>
+          <div class="stat"><span>364</span> участка</div>
+          <div class="stat"><span>10 га</span> общих зон отдыха,<br> спорта и досуга</div>
+          <div class="stat"><span>29 км</span> до Главпочтамта</div>
+          <div class="stat"><span>1300 м</span> протяженность вдоль<br> берега реки Кама</div>
         </div>
       </div>
       <div class="hero-image">
         <div class="price-card">
           <div class="price-label">Стоимость участков</div>
           <div class="price-value"> от 200 000 ₽ </i></div>
-          <div class="price-per">за сотку</div>
+          <div class="price-per">за сотку</div>        <!-- Бейдж отдельной строкой -->
+          <div class="scarcity-badge">
+            <span class="scarcity-dot"></span>
+            Осталось всего 6 участков по этой цене
+          </div>
         </div>
         <div class="phone-card">
           <i class="fas fa-phone-alt"></i>
           <div class="phone-content">
             <div class="phone-label">Отдел продаж</div>
-            <a href="tel:+74951234567" class="phone-number">+7 (951) 946-43-60</a>
+            <a href="tel:+79046409799" class="phone-number">+7 (904) 640-97-99</a>
             <div class="phone-hours">ежедневно с 09:00 до 21:00</div>
           </div>
         </div>
@@ -1133,7 +1267,8 @@
   <section id="about" class="section">
     <div class="container">
       <h2 class="section-title">🌲 О поселке «Притяжение»</h2>
-      <p style="font-size:1.2rem; max-width:800px; margin-bottom:2rem;">Поселок расположен в живописном месте в 15 минутах от города. Продуманная инфраструктура, круглогодичный подъезд, все коммуникации — для комфортной жизни вашей семьи.</p>
+      <p style="font-size:1.2rem; max-width:800px; margin-bottom:2rem;">Поселок расположен в живописном месте в 35 минутах от центра города. Продуманная инфраструктура, круглогодичный подъезд, все коммуникации — для комфортной жизни вашей семьи.
+        <br>Ктегория земель - ИЖС</p>
       <div class="features-grid">
         <div class="feature-card">
           <i class="fas fa-tree"></i>
@@ -1143,7 +1278,7 @@
         <div class="feature-card">
           <i class="fas fa-water"></i>
           <h3>Коммуникации</h3>
-          <p>Центральное водоснабжение, газ, электричество 15 кВт, высокоскоростной интернет.</p>
+          <p>Центральное водоснабжение, газ, электричество 15 кВт, высокоскоростной интернет, асфальтированные дороги.</p>
         </div>
         <div class="feature-card">
           <i class="fas fa-shield-alt"></i>
@@ -1190,8 +1325,8 @@
  <footer class="footer">
    <div class="container">
      <p>🌿 Загородный поселок «Притяжение» — жизнь за городом без компромиссов.</p>
-     <p style="margin-top: 18px;">📞 Консультации: +7 (951) 946-43-60 (отдел продаж) | <a href="#">Политика конфиденциальности</a></p>
-     <p style="margin-top: 18px; font-size: 0.8rem;">© 2025 «Притяжение». Все права защищены.</p>
+     <p style="margin-top: 18px;">📞 Консультации: +7 (904) 640-97-99 (отдел продаж) | <a href="#">Политика конфиденциальности</a></p>
+     <p style="margin-top: 18px; font-size: 0.8rem;">© 2026 «Притяжение». Все права защищены.</p>
    </div>
  </footer>
 
