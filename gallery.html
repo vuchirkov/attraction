@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Галерея | Притяжение</title>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/glightbox/dist/css/glightbox.min.css" />
+  <style>
+    body {
+      font-family: 'Segoe UI', Roboto, sans-serif;
+      background-color: #fefcf5;
+      color: #2c3e2f;
+      margin: 0;
+      padding: 20px;
+    }
+    .container { max-width: 1200px; margin: 0 auto; }
+    h1 { color: #1f542a; text-align: center; margin-bottom: 40px; }
+    h2 { color: #2f6b3c; border-bottom: 2px solid #e2eed9; padding-bottom: 10px; margin-top: 40px;}
+
+    /* Сетка для фото */
+    .photo-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+      gap: 15px;
+    }
+
+    .photo-grid a {
+      display: block;
+      border-radius: 12px;
+      overflow: hidden;
+      aspect-ratio: 4 / 3;
+    }
+
+    .photo-grid img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 0.3s;
+    }
+
+    .photo-grid a:hover img {
+      transform: scale(1.05);
+    }
+
+    .back-btn {
+      display: block;
+      width: max-content;
+      margin: 40px auto 0;
+      padding: 12px 24px;
+      background-color: #2f6b3c;
+      color: white;
+      text-decoration: none;
+      border-radius: 8px;
+      font-weight: 600;
+    }
+  </style>
+</head>
+<body>
+
+<div class="container">
+  <h1>Фотогалерея поселка «Притяжение»</h1>
+
+  <!-- Раздел 1: Лето 2024 -->
+  <h2>Лето 2026</h2>
+  <div class="photo-grid">
+    <a href="img/gallery/photo1.jpg" class="glightbox" data-gallery="summer">
+      <img src="img/gallery/photo1.jpg" alt="Лето">
+    </a>
+    <a href="img/gallery/photo2.jpg" class="glightbox" data-gallery="summer">
+      <img src="img/gallery/photo2.jpg" alt="Лето">
+    </a>
+    <a href="img/gallery/photo3.jpg" class="glightbox" data-gallery="summer">
+      <img src="img/gallery/photo3.jpg" alt="Лето">
+    </a>
+    <a href="img/gallery/photo5.jpg" class="glightbox" data-gallery="summer">
+      <img src="img/gallery/photo5.jpg" alt="Лето">
+    </a>
+    <a href="img/gallery/photo7.jpg" class="glightbox" data-gallery="summer">
+      <img src="img/gallery/photo7.jpg" alt="Лето">
+    </a>
+
+    <a href="img/gallery/photo8.jpg" class="glightbox" data-gallery="summer">
+      <img src="img/gallery/photo8.jpg" alt="Лето">
+    </a>
+
+    <a href="img/gallery/photo9.jpg" class="glightbox" data-gallery="summer">
+      <img src="img/gallery/photo9.jpg" alt="Лето">
+    </a>
+
+    <a href="img/gallery/photo10.jpg" class="glightbox" data-gallery="summer">
+      <img src="img/gallery/photo10.jpg" alt="Лето">
+    </a>
+
+    <a href="img/gallery/photo11.jpg" class="glightbox" data-gallery="summer">
+      <img src="img/gallery/photo11.jpg" alt="Лето">
+    </a>
+
+    <a href="img/gallery/photo14.jpg" class="glightbox" data-gallery="summer">
+      <img src="img/gallery/photo14.jpg" alt="Лето">
+    </a>
+
+    <a href="img/gallery/photo15.jpg" class="glightbox" data-gallery="summer">
+      <img src="img/gallery/photo15.jpg" alt="Лето">
+    </a>
+
+    <a href="img/gallery/photo16.jpg" class="glightbox" data-gallery="summer">
+      <img src="img/gallery/photo16.jpg" alt="Лето">
+    </a>
+    <!-- Добавляйте сколько угодно фото -->
+  </div>
+
+  <!-- Раздел 2: Строительство -->
+  <h2>Осень 2026</h2>
+  <div class="photo-grid">
+    <a href="img/gallery/photo4.jpg" class="glightbox" data-gallery="build">
+      <img src="img/gallery/photo4.jpg" alt="Осень">
+    </a>
+    <a href="img/gallery/photo6.jpg" class="glightbox" data-gallery="build">
+      <img src="img/gallery/photo6.jpg" alt="Осень">
+    </a>
+    <a href="img/gallery/photo12.jpg" class="glightbox" data-gallery="build">
+      <img src="img/gallery/photo12.jpg" alt="Осень">
+    </a>
+    <a href="img/gallery/photo13.jpg" class="glightbox" data-gallery="build">
+      <img src="img/gallery/photo13.jpg" alt="Осень">
+    </a>
+  </div>
+
+
+  <a href="index.html" class="back-btn">← Вернуться на главную</a>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/glightbox/dist/js/glightbox.min.js"></script>
+<script>
+  // Инициализация лайтбокса для всей страницы
+  const lightbox = GLightbox({
+    selector: '.glightbox',
+    touchNavigation: true,
+    loop: true
+  });
+</script>
+</body>
+</html>

@@ -9,6 +9,10 @@
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
 
   <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+
+  <!-- Стили Swiper и GLightbox -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.css" />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/glightbox/dist/css/glightbox.min.css" />
   <!-- Leaflet JS -->
   <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
   <style>
@@ -191,7 +195,7 @@
 
     /* Секции общие */
     .section {
-      padding: 5rem 0;
+      padding: 2rem 0;
       border-bottom: 1px solid #e9efdf;
     }
     .section-title {
@@ -833,6 +837,54 @@
       font-weight: 600;
       display: none;
     }
+    /* ====== КАРУСЕЛЬ ====== */
+    .swiper {
+      width: 100%;
+      padding-bottom: 50px; /* Место для точек пагинации */
+    }
+
+    .swiper-slide {
+      text-align: center;
+      background: #fff;
+      border-radius: 20px;
+      overflow: hidden;
+      aspect-ratio: 4 / 3; /* Соотношение сторон (можно 16/9) */
+      box-shadow: 0 10px 20px rgba(0,0,0,0.05);
+      cursor: zoom-in;
+    }
+
+    .swiper-slide img {
+      display: block;
+      width: 100%;
+      height: 100%;
+      object-fit: cover; /* Изображение заполняет блок без искажений */
+      transition: transform 0.3s ease;
+    }
+
+    .swiper-slide:hover img {
+      transform: scale(1.05); /* Легкий зум при наведении */
+    }
+
+    /* Кастомизация стрелок Swiper под бренд */
+    .swiper-button-next,
+    .swiper-button-prev {
+      color: #2f6b3c !important;
+      background: rgba(255, 255, 255, 0.8);
+      width: 44px !important;
+      height: 44px !important;
+      border-radius: 50%;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+    }
+    .swiper-button-next:after,
+    .swiper-button-prev:after {
+      font-size: 20px !important;
+      font-weight: bold;
+    }
+
+    /* Кастомизация точек пагинации */
+    .swiper-pagination-bullet-active {
+      background: #2f6b3c !important;
+    }
 
     @media (max-width: 500px) {
       .booking-modal-content {
@@ -883,6 +935,7 @@
           <li><a href="#main">Главная</a></li>
           <li><a href="#map">План поселка</a></li>
           <li><a href="#about">О поселке</a></li>
+          <li><a href="#gallery">Фотогалерея</a></li>
           <li><a href="#connect">Сообщества</a></li>
         </ul>
       </nav>
@@ -1453,8 +1506,7 @@
   <section id="about" class="section">
     <div class="container">
       <h2 class="section-title">🌲 О поселке «Притяжение»</h2>
-      <p style="font-size:1.2rem; max-width:800px; margin-bottom:2rem;">Поселок расположен в живописном месте в 35 минутах от центра города. Продуманная инфраструктура, круглогодичный подъезд, все коммуникации — для комфортной жизни вашей семьи.
-        <br>Ктегория земель - ИЖС</p>
+      <p style="font-size:1.2rem; max-width:800px; margin-bottom:2rem;">Поселок расположен в живописном месте в 35 минутах от центра города на землях ИЖС. Продуманная инфраструктура, круглогодичный подъезд, все коммуникации — для комфортной жизни вашей семьи.</p>
       <div class="features-grid">
         <div class="feature-card">
           <i class="fas fa-tree"></i>
@@ -1482,7 +1534,149 @@
       </div>
     </div>
   </section>
+    <!-- Секция Фотогалерея -->
+    <section id="gallery" class="section">
+      <div class="container">
+        <h2 class="section-title">📸 Жизнь в «Притяжении»</h2>
 
+        <!-- Карусель Swiper -->
+        <div class="swiper mySwiper">
+          <div class="swiper-wrapper">
+
+            <!-- Фото 1 -->
+            <div class="swiper-slide">
+              <a href="img/gallery/photo1.jpg" class="glightbox" data-gallery="main-gallery">
+                <img src="img/gallery/photo1.jpg" alt="Природа" loading="lazy">
+              </a>
+            </div>
+            <!-- Фото 2 -->
+            <div class="swiper-slide">
+              <a href="img/gallery/photo2.jpg" class="glightbox" data-gallery="main-gallery">
+                <img src="img/gallery/photo2.jpg" alt="Река" loading="lazy">
+              </a>
+            </div>
+            <!-- Фото 3 -->
+            <div class="swiper-slide">
+              <a href="img/gallery/photo3.jpg" class="glightbox" data-gallery="main-gallery">
+                <img src="img/gallery/photo3.jpg" alt="Природа" loading="lazy">
+              </a>
+            </div>
+            <div class="swiper-slide">
+              <a href="img/gallery/photo4.jpg" class="glightbox" data-gallery="main-gallery">
+                <img src="img/gallery/photo4.jpg" alt="Природа" loading="lazy">
+              </a>
+            </div>
+            <div class="swiper-slide">
+              <a href="img/gallery/photo5.jpg" class="glightbox" data-gallery="main-gallery">
+                <img src="img/gallery/photo5.jpg" alt="Природа" loading="lazy">
+              </a>
+            </div>
+            <div class="swiper-slide">
+              <a href="img/gallery/photo6.jpg" class="glightbox" data-gallery="main-gallery">
+                <img src="img/gallery/photo6.jpg" alt="Природа" loading="lazy">
+              </a>
+            </div>
+            <div class="swiper-slide">
+              <a href="img/gallery/photo7.jpg" class="glightbox" data-gallery="main-gallery">
+                <img src="img/gallery/photo7.jpg" alt="Река" loading="lazy">
+              </a>
+            </div>
+            <div class="swiper-slide">
+              <a href="img/gallery/photo8.jpg" class="glightbox" data-gallery="main-gallery">
+                <img src="img/gallery/photo8.jpg" alt="Природа" loading="lazy">
+              </a>
+            </div>
+            <div class="swiper-slide">
+              <a href="img/gallery/photo9.jpg" class="glightbox" data-gallery="main-gallery">
+                <img src="img/gallery/photo9.jpg" alt="Природа" loading="lazy">
+              </a>
+            </div>
+            <div class="swiper-slide">
+              <a href="img/gallery/photo10.jpg" class="glightbox" data-gallery="main-gallery">
+                <img src="img/gallery/photo10.jpg" alt="Природа" loading="lazy">
+              </a>
+            </div>
+            <div class="swiper-slide">
+              <a href="img/gallery/photo11.jpg" class="glightbox" data-gallery="main-gallery">
+                <img src="img/gallery/photo11.jpg" alt="Природа" loading="lazy">
+              </a>
+            </div>
+            <div class="swiper-slide">
+              <a href="img/gallery/photo12.jpg" class="glightbox" data-gallery="main-gallery">
+                <img src="img/gallery/photo12.jpg" alt="Природа" loading="lazy">
+              </a>
+            </div>
+            <div class="swiper-slide">
+              <a href="img/gallery/photo13.jpg" class="glightbox" data-gallery="main-gallery">
+                <img src="img/gallery/photo13.jpg" alt="Природа" loading="lazy">
+              </a>
+            </div>
+            <div class="swiper-slide">
+              <a href="img/gallery/photo14.jpg" class="glightbox" data-gallery="main-gallery">
+                <img src="img/gallery/photo14.jpg" alt="Природа" loading="lazy">
+              </a>
+            </div>
+            <div class="swiper-slide">
+              <a href="img/gallery/photo15.jpg" class="glightbox" data-gallery="main-gallery">
+                <img src="img/gallery/photo15.jpg" alt="Река" loading="lazy">
+              </a>
+            </div>
+            <div class="swiper-slide">
+              <a href="img/gallery/photo16.jpg" class="glightbox" data-gallery="main-gallery">
+                <img src="img/gallery/photo16.jpg" alt="Природа" loading="lazy">
+              </a>
+            </div>
+            <!-- ... Добавьте здесь еще 7-9 фото по аналогии ... -->
+
+          </div>
+          <!-- Навигация и точки -->
+          <div class="swiper-button-next"></div>
+          <div class="swiper-button-prev"></div>
+          <div class="swiper-pagination"></div>
+        </div>
+
+        <div style="text-align: center; margin-top: 30px;">
+          <a href="gallery.html" class="btn">Смотреть всю галерею →</a>
+        </div>
+      </div>
+    </section>
+
+    <script>
+      document.addEventListener('DOMContentLoaded', () => {
+        // Инициализация карусели
+        var swiper = new Swiper(".mySwiper", {
+          slidesPerView: 1,      // На телефоне 1 фото
+          spaceBetween: 20,      // Отступ между фото
+          loop: true,            // Зациклить карусель
+          navigation: {
+            nextEl: ".swiper-button-next",
+            prevEl: ".swiper-button-prev",
+          },
+          pagination: {
+            el: ".swiper-pagination",
+            clickable: true,
+          },
+          breakpoints: {
+            // Когда ширина экрана >= 768px (планшеты)
+            768: {
+              slidesPerView: 2,
+            },
+            // Когда ширина экрана >= 1024px (компьютеры)
+            1024: {
+              slidesPerView: 3,
+            },
+          },
+        });
+
+        // Инициализация лайтбокса (увеличение фото при клике)
+        const lightbox = GLightbox({
+          selector: '.glightbox',
+          touchNavigation: true,
+          loop: true,
+          zoomable: false
+        });
+      });
+    </script>
   <!-- Сообщества: Telegram и WhatsApp (в ТЗ "телеграмм и макс" -> "макс" вероятно WhatsApp) -->
   <section id="connect" class="section">
     <div class="container">
@@ -1511,7 +1705,7 @@
  <footer class="footer">
    <div class="container">
      <p>🌿 Загородный поселок «Притяжение» — жизнь за городом без компромиссов.</p>
-     <p style="margin-top: 18px;">📞 Консультации: +7 (904) 640-97-99 (отдел продаж) | <a href="#">Политика конфиденциальности</a></p>
+     <p style="margin-top: 18px;">📞 Консультации: +7 (904) 640-97-99 (отдел продаж) | <a href="privacy.html" target="_blank">Политика конфиденциальности</a></p>
      <p style="margin-top: 18px; font-size: 0.8rem;">© 2026 «Притяжение». Все права защищены.</p>
    </div>
  </footer>
@@ -1690,5 +1884,7 @@
     </form>
   </div>
 </div>
+<script src="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/glightbox/dist/js/glightbox.min.js"></script>
 </body>
 </html>
