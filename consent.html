@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Политика конфиденциальности | Притяжение</title>
+  <style>
+    body {
+      font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+      background-color: #fefcf5;
+      color: #2c3e2f;
+      line-height: 1.6;
+      margin: 0;
+      padding: 0;
+    }
+    .container {
+      max-width: 800px;
+      margin: 40px auto;
+      background: #ffffff;
+      padding: 40px;
+      border-radius: 16px;
+      box-shadow: 0 10px 30px rgba(0,0,0,0.05);
+      border: 1px solid #e2eed9;
+    }
+    h1 {
+      color: #1f542a;
+      font-size: 28px;
+      margin-bottom: 20px;
+      border-bottom: 2px solid #e2eed9;
+      padding-bottom: 10px;
+    }
+    h2 {
+      font-size: 20px;
+      color: #2f6b3c;
+      margin-top: 30px;
+      margin-bottom: 15px;
+    }
+    p, li {
+      font-size: 16px;
+      margin-bottom: 15px;
+      color: #4a5c48;
+    }
+    ul {
+      padding-left: 20px;
+      margin-bottom: 20px;
+    }
+    .back-btn {
+      display: inline-block;
+      margin-top: 30px;
+      padding: 12px 24px;
+      background-color: #2f6b3c;
+      color: white;
+      text-decoration: none;
+      border-radius: 8px;
+      font-weight: 600;
+      transition: background 0.2s;
+    }
+    .back-btn:hover {
+      background-color: #1f542a;
+    }
+    @media (max-width: 600px) {
+      .container { padding: 20px; margin: 20px 15px; }
+      h1 { font-size: 22px; }
+    }
+  </style>
+</head>
+<body>
+
+<div class="container">
+  <h1>Согласие на обработку персональных данных</h1>
+  <p><em>Дата последнего обновления: 01 ноября 2026 г.</em></p>
+
+  <!-- ВСТАВЬТЕ ВАШ ТЕКСТ НИЖЕ -->
+
+  <h2>1. Общие положения:</h2>
+  <p>Проставляя отметку, я даю индивидуальному предпринимателю Чиркову Михаилу Юрьевичу, ОГРНИП [326595800047455] (далее Оператор), согласие на обработку моих персональных данных: имя, номер телефона, адрес электронной почты, сведения о предоставлении и отзыве согласия (дата, время, IP-адрес, версия текста).</p>
+  <h2>2. Цель:</h2>
+  <p>Направление мне информационных и рекламных сообщений о посёлке «Притяжение», земельных участках, товарах и услугах Оператора по электронной почте, SMS и телефонным звонкам.</p>
+
+
+  <h2>3. Действия:</h2>
+  <p>сбор, запись, систематизация, накопление, хранение, уточнение, извлечение, использование, блокирование, удаление и уничтожение; обработка автоматизированная и без средств автоматизации.</p>
+
+  <p>Согласие действует 3 года со дня предоставления.</p>
+
+
+  <button onclick="returnToSite()" class="back-btn" style="border: none; cursor: pointer;">Вернуться к заполнению формы</button>
+</div>
+<script>
+  function returnToSite() {
+    // 1. Пытаемся закрыть текущую вкладку (документ)
+    window.close();
+
+    // 2. Если браузер заблокировал закрытие (бывает, если вкладка открыта не скриптом),
+    // переключаем фокус на вкладку, с которой пришел пользователь
+    if (window.opener) {
+      window.opener.focus();
+    } else {
+      // 3. Резервный вариант (если ничего не сработало): переходим на главную
+      window.location.href = 'index.html';
+    }
+  }
+</script>
+</body>
+</html>
